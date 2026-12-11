@@ -1,5 +1,5 @@
 // Bump SHELL for every app release. Keep model caches and shared runtime intact.
-const SHELL='dictation-shell-v0.1.1',RUNTIME='dictation-runtime-v1';
+const SHELL='dictation-shell-v0.1.2',RUNTIME='dictation-runtime-v1';
 const paths=['./','./index.html','./app.js','./worker.js','./capture.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 const shellUrls=new Set(paths.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil((async()=>{

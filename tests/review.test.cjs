@@ -20,8 +20,8 @@ test('silence check runs before saving benchmark sample',()=>{
 });
 test('service worker retires only old shell caches and handles claim',async()=>{
  const handlers={},deleted=[];let claims=0;
- vm.runInNewContext(read('sw.js'),{URL,self:{registration:{scope:'https://example.test/local-dictation/'},addEventListener:(n,fn)=>handlers[n]=fn,clients:{claim:async()=>{claims++;}}},caches:{keys:async()=>['dictation-shell-v1','dictation-shell-v0.1.1','dictation-runtime-v1','dictation-model-v1-test','unrelated'],delete:async n=>deleted.push(n)}});
- let done;handlers.activate({waitUntil:p=>done=p});await done;assert.deepEqual(deleted,['dictation-shell-v1']);assert.equal(claims,1);
+ vm.runInNewContext(read('sw.js'),{URL,self:{registration:{scope:'https://example.test/local-dictation/'},addEventListener:(n,fn)=>handlers[n]=fn,clients:{claim:async()=>{claims++;}}},caches:{keys:async()=>['dictation-shell-v1','dictation-shell-v0.1.1','dictation-shell-v0.1.2','dictation-runtime-v1','dictation-model-v1-test','unrelated'],delete:async n=>deleted.push(n)}});
+ let done;handlers.activate({waitUntil:p=>done=p});await done;assert.deepEqual(deleted,['dictation-shell-v1','dictation-shell-v0.1.1']);assert.equal(claims,1);
  handlers.message({data:{type:'CLAIM_CLIENTS'},waitUntil:p=>done=p});await done;assert.equal(claims,2);
 });
 test('claim helper resolves even when a hard reload bypasses control',async()=>{
@@ -35,4 +35,16 @@ test('worker blocks GPU before fetching any runtime',async()=>{
  const messages=[];const self={};vm.runInNewContext(read('worker.js'),{self,postMessage:m=>messages.push(m)});
  self.onmessage({data:{id:1,action:'load',model:'test',backend:'webgpu'}});
  await new Promise(resolve=>setImmediate(resolve));assert.equal(messages[0].type,'error');assert.match(messages[0].message,/temporarily disabled/);
+});
+
+test('dictation activity reflects real state without affecting transcript',()=>{
+ const state=new Function(getFunction('dictationState','updateDictationIndicator')+'return dictationState;')();
+ assert.equal(state({}),null);
+ assert.equal(state({recording:true}).label,'Listening…');
+ assert.equal(state({recording:true,activeTranscriptions:1}).label,'Listening · transcribing…');
+ assert.equal(state({recording:true,paused:true}).animate,false);
+ assert.equal(state({recording:true,paused:true,activeTranscriptions:1}).label,'Transcribing…');
+ assert.equal(state({draining:true,queued:1}).label,'Processing remaining audio…');
+ assert.equal(state({fileActive:true}).label,'Preparing audio file…');
+ assert.equal(state({fileActive:true,activeTranscriptions:1}).label,'Transcribing…');
 });

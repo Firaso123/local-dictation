@@ -1,11 +1,11 @@
 # Local Dictation — English
 
-**v0.1.1 beta (proposed)** · Open source · Local inference · No API key
+**v0.1.2 beta** · Open source · Local inference · No API key
 
 Browser-based English-only speech recognition powered by quantized Whisper and Transformers.js 3.8.1. Audio is processed on your device. Internet is required for initial runtime and model downloads.
 
 ## Features
-- Microphone dictation with pause/resume and adjustable chunks
+- Microphone dictation with pause/resume, adjustable chunks and a live listening/transcribing indicator that stays outside the saved transcript
 - Audio file transcription, editable transcript, copy and TXT export
 - Selectable English-only models, download progress, cache management
 - CPU (WebAssembly); WebGPU temporarily disabled pending real-model validation
@@ -37,6 +37,9 @@ The repository is ready for static HTTPS hosting. The repository owner can enabl
 
 ## Benchmark
 Choose a short English audio file, or record a clip first. Install models individually, select CPU and click Benchmark installed models. Each gets the same first 15 seconds (or first non-silent microphone chunk of at least one second), a warm-up, and a timed transcription. Score = clamp(round(100 × audio duration / inference time), 1, 100). Uncapped rate shows speeds above real time. Download, load, capture, queue and decoding time are excluded. Results are session-only. A score of 50% means twice the audio duration to compute. This is throughput, not end-to-end live latency or recognition accuracy. Keep the same audio, browser, device and backend for fair comparisons; close competing applications.
+
+## Browser storage
+The Local storage section reports estimated usage and the total quota for this site in the current browser profile. Request persistent storage asks the browser to protect site data against automatic eviction under storage pressure. The browser may decline; granting persistence does not change the model location, guarantee permanent retention, or prevent manual clearing. Models remain in browser Cache Storage. Application-folder storage is a proposed future feature.
 
 ## Limitations and privacy
 - English-only Whisper models do not reliably reject non-English inputs; they may hallucinate. Review text.

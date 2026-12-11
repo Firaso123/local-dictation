@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.2 — dictation activity and storage clarity
+
+- Animated three-dot indicator inside the writing area distinguishes microphone listening, audio preparation, transcription and paused states without modifying transcript text.
+- Clarify estimated browser quota and persistence status; show persistence feedback beside its button.
+- Bump shell cache to deliver the updated interface while preserving downloaded model caches.
+
+
 ## v0.1.1 — proposed critical review fixes
 
 - Temporarily disable WebGPU (including worker guard) while q8 decoder correctness is unverified on v3.8.1.
