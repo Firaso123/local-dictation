@@ -1,0 +1,15 @@
+PASS startup, default folder
+PASS load and installed count (simulated backend)
+PASS mic source selection, test and meter
+Editor bounding box {'x': 425, 'y': 353.296875, 'width': 884, 'height': 530}
+PASS model notes, help, settings bounds, conditional raw button, resize
+PASS animation, early endpoint, diagnostics, corrected text
+PASS pause resume stop
+PASS original recovery and visibility after switching cleanup off
+PASS audio and video file workflows with simulated decoder
+PASS installed-only benchmark and result persistence
+PASS cache storage and remove without deleting folder model; persistence denied feedback
+PASS folder removal
+PASS reset clears application data (simulated reload)
+PASS no JavaScript page errors
+PASS reduced motion and mobile width

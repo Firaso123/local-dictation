@@ -1,0 +1,7 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {rms,dbfs,endpoint,cleanText,normalizeNumber} from '../core.js';
+test('silence and RMS',()=>{assert.equal(rms(new Float32Array(10)),0);assert.equal(dbfs(0),-100);assert.ok(Math.abs(rms([.5,-.5])-.5)<1e-8)});
+test('VAD flushes at silence after speech, not before',()=>{const s={total:0,speech:0,silence:0};assert.equal(endpoint(s,0,500,1000,15,800,true),false);assert.equal(endpoint(s,.1,5000,1000,15,800,true),false);assert.equal(endpoint(s,0,799,1000,15,800,true),false);assert.equal(endpoint(s,0,1,1000,15,800,true),true);});
+test('fixed chunks ignore pause; max applies in both modes',()=>{for(const enable of [false,true]){const s={total:0,speech:0,silence:0};assert.equal(endpoint(s,.1,4999,1000,5,800,enable),false);assert.equal(endpoint(s,.1,1,1000,5,800,enable),true)}const s={total:0,speech:0,silence:0};assert.equal(endpoint(s,.1,1000,1000,5,800,false),false);assert.equal(endpoint(s,0,2000,1000,5,800,false),false);});
+test('conservative cleanup',()=>{assert.equal(cleanText('Um, this this is 60 kWh.'),'this is 60 kWh.');assert.equal(cleanText('Fifty, sorry, sixty.'),'Fifty, sorry, sixty.');assert.equal(cleanText('100 100 V'),'100 100 V');});
+
+test('numeric setting bounds and defaults',()=>{for(const [v,expected] of [['',8],['abc',8],['0',1],['31',30],['8.5',9],['15',15]])assert.equal(normalizeNumber(v,1,30,8),expected);assert.equal(normalizeNumber('',100,5000,800),800);assert.equal(normalizeNumber(50,100,5000,800),100);assert.equal(normalizeNumber(6000,100,5000,800),5000);});

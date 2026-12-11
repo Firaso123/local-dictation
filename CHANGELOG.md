@@ -1,28 +1,45 @@
 # Changelog
 
-## v0.1.2 — dictation activity and storage clarity
+## v0.1.3 beta — 2026-12-11
 
-- Animated three-dot indicator inside the writing area distinguishes microphone listening, audio preparation, transcription and paused states without modifying transcript text.
-- Clarify estimated browser quota and persistence status; show persistence feedback beside its button.
-- Bump shell cache to deliver the updated interface while preserving downloaded model caches.
+Approved r4 test build promoted to a new version. Versioned shell cache; existing model/runtime caches remain intact. The launcher retains port 8766.
+
+### Approved layout and media import
+
+- Implement approved revision 5 layout: compact microphone toolbar, full-width speech settings with expandable help, adjustable and remembered editor height.
+- Numeric max chunk (1–30 s, default 8) and pause sensitivity (100–5,000 ms, default 800); validate and clamp inputs.
+- Conditional View original button, preserving access after a previous cleanup changed the transcript.
+- Dynamic model-specific notes, collapsed by default, with original developer reference links and separately labeled application estimates.
+- Audio/video import labeling and native audio-track decoding; clear errors for empty, damaged, unsupported, or video-only files. No new runtime dependencies.
+- Update shell cache version; keep previous model/runtime caches and settings.
 
 
-## v0.1.1 — proposed critical review fixes
+### Compact workspace improvements
 
-- Temporarily disable WebGPU (including worker guard) while q8 decoder correctness is unverified on v3.8.1.
-- Version the app shell, fetch fresh install assets, retire obsolete shell caches while preserving models/runtime.
-- Attempt service-worker client claim after hard reload; allow CPU setup if offline control is unavailable, with a warning.
-- Preserve the active editor selection and scroll when appending speech.
-- Reject silent samples for microphone/file benchmarks; require at least one second for a saved microphone sample.
+- Compact microphone and recording toolbars, larger primary transcript, collapsed speech settings with live configuration summary, and compact performance cards.
+- GPU option remains disabled with an explicit compatibility explanation and upstream issue link.
+- New shell cache version; previous model downloads and preferences are preserved.
 
-Real-model and browser regression validation remains required.
+### Storage, microphone, benchmarking and diagnostics
 
-## v0.1.0 — initial public beta
+- Visible in-editor animated activity row, distinct listening/processing/paused states and reduced-motion support.
+- One storage selector: browser cache or application-folder model and runtime storage using standard-library Python localhost API. Separate install inventory, deletion, usage estimates and optional persistence.
+- Confirmed reset control for app-owned data, models and runtime; leaves source code and unrelated data alone.
+- Microphone selection, local input test/meter, device preferences and disconnect handling.
+- Collapsible benchmark, installed models only, persistent live/controlled measurements and chunk-matched sample cap.
+- Acoustic early endpoint detection with adjustable silence duration and fixed maximum chunk.
+- Optional basic transcript cleanup, raw model output view/recovery.
+- Collapsible browser-based diagnostics for hardware identification and transcription timings/queue/audio.
+- Launcher port 8766 preserves the approved test build’s browser origin. No extra Python dependencies for runtime.
 
-- Four downloadable English-only Whisper models with browser caching.
-- Microphone dictation, audio-file transcription, editable transcript, TXT export.
-- CPU/WebAssembly and optional WebGPU inference.
-- Measured real-time throughput comparison and hardware guidance.
-- Offline-capable PWA and local Python launcher.
+## v0.1.2 beta (published baseline)
 
-End-to-end browser, inference and offline tests remain pending.
+- Initial activity indicator and clarified storage terminology/persistence feedback.
+
+## v0.1.1 beta
+
+- Disabled unverified GPU inference, versioned offline shell, retained editor selection/scroll, rejected silent benchmark samples.
+
+## v0.1.0 beta
+
+- Initial four-model local English speech recognition application.

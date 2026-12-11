@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: silence and RMS
+ok 1 - silence and RMS
+  ---
+  duration_ms: 1.069404
+  type: 'test'
+  ...
+# Subtest: VAD flushes at silence after speech, not before
+ok 2 - VAD flushes at silence after speech, not before
+  ---
+  duration_ms: 0.164465
+  type: 'test'
+  ...
+# Subtest: fixed chunks ignore pause; max applies in both modes
+ok 3 - fixed chunks ignore pause; max applies in both modes
+  ---
+  duration_ms: 0.238406
+  type: 'test'
+  ...
+# Subtest: conservative cleanup
+ok 4 - conservative cleanup
+  ---
+  duration_ms: 0.854984
+  type: 'test'
+  ...
+# Subtest: numeric setting bounds and defaults
+ok 5 - numeric setting bounds and defaults
+  ---
+  duration_ms: 0.348866
+  type: 'test'
+  ...
+# Subtest: new shell includes new core and preserves model/runtime caches
+ok 6 - new shell includes new core and preserves model/runtime caches
+  ---
+  duration_ms: 76.122165
+  type: 'test'
+  ...
+# Subtest: cached app shell and CDN runtime respond offline; API fetch bypasses SW
+ok 7 - cached app shell and CDN runtime respond offline; API fetch bypasses SW
+  ---
+  duration_ms: 1.930576
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 248.664077

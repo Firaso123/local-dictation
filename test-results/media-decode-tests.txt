@@ -1,0 +1,6 @@
+PASS native Chromium decoding: tone.wav {'samples': 32000, 'rms': 0.08833888099957184}
+PASS native Chromium decoding: tone.mp4 {'samples': 32000, 'rms': 0.088302731380335}
+PASS native Chromium decoding: tone.webm {'samples': 32000, 'rms': 0.08829948879226386}
+PASS expected error: no-audio.mp4 Cannot decode the audio track. The file may have no audio, be damaged, use an unsupported codec, or exceed available memory. Try WAV, MP3, or a supported MP4/WebM video.
+PASS expected error: corrupt.mp4 Cannot decode the audio track. The file may have no audio, be damaged, use an unsupported codec, or exceed available memory. Try WAV, MP3, or a supported MP4/WebM video.
+PASS expected error: empty.wav The selected media file is empty. Choose a non-empty audio or video file.
