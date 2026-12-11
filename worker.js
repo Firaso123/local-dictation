@@ -2,6 +2,7 @@ const RUNTIME='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
 let lib, pipe, active, chain=Promise.resolve();
 const notify=(id,type,data={})=>postMessage({id,type,...data});
 async function load(id,model,backend){
+  if(backend!=='wasm')throw Error('WebGPU is temporarily disabled pending real-model validation.');
   if(pipe && active===model+'|'+backend)return;
   if(pipe){await pipe.dispose();pipe=null;active=null;}
   if(!lib)lib=await import(RUNTIME);
