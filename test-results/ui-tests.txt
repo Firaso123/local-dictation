@@ -8,8 +8,15 @@ PASS pause resume stop
 PASS original recovery and visibility after switching cleanup off
 PASS audio and video file workflows with simulated decoder
 PASS installed-only benchmark and result persistence
+PASS tab capture, audio-only processing, source lock, pause/resume, browser Stop sharing cleanup (simulated picker)
+PASS missing audio, denied permission and wrong sharing surface
+PASS system capture and explicit stop (simulated picker)
+PASS direct URL import, benchmark reuse, validation, privacy, error handling (simulated network/inference)
+PASS switching back to microphone
+PASS unsupported browser sharing capability and recovery
 PASS cache storage and remove without deleting folder model; persistence denied feedback
 PASS folder removal
 PASS reset clears application data (simulated reload)
 PASS no JavaScript page errors
 PASS reduced motion and mobile width
+PASS mobile source layouts

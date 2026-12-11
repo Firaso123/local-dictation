@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.1.4 beta — 2026-12-11
+
+- Unified input-source selector with microphone, browser tab, system/window audio, local media file, and direct HTTPS media URL.
+- User-mediated screen sharing captures only audio for inference, supports pause/stop, releases all tracks on sharing end, and handles permission/no-audio/unsupported-browser errors.
+- Mix stereo input to mono, reuse the existing transcription queue, endpoint detector, input meter, benchmarks and diagnostics.
+- Direct URL import with CORS, credential-free fetch, HTTPS and content-type checks, 128 MiB cap, timeout and no app caching. No authenticated cloud API or YouTube downloader.
+- Versioned application shell preserves existing model and runtime caches. No additional runtime packages.
+- Added and rerun source-selection, capture-lifecycle, media import, audio graph and regression checks. Real screen picker and real-model inference remain unverified.
+
 ## v0.1.3 beta — 2026-12-11
 
 Approved r4 test build promoted to a new version. Versioned shell cache; existing model/runtime caches remain intact. The launcher retains port 8766.

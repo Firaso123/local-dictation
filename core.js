@@ -9,3 +9,7 @@ export function endpoint(state,level,frames,rate,maxSeconds,pauseMs,enabled){
 }
 
 export function normalizeNumber(value,min,max,fallback){const n=String(value).trim()===''?NaN:Number(value);return Number.isFinite(n)?Math.min(max,Math.max(min,Math.round(n))):fallback;}
+
+export function displayOptions(mode){return {video:{displaySurface:mode==='tab'?'browser':'monitor'},audio:true,systemAudio:mode==='tab'?'exclude':'include',selfBrowserSurface:'exclude',surfaceSwitching:'exclude'};}
+export function validateMediaUrl(value){let u;try{u=new URL(String(value).trim());}catch{throw Error('Enter a valid direct HTTPS media URL.');}if(u.protocol!=='https:'||u.username||u.password)throw Error('Only HTTPS media URLs without embedded credentials are accepted.');u.hash='';return u.href;}
+export function isMediaType(type){const mime=String(type||'').split(';')[0].trim().toLowerCase();return !mime||mime.startsWith('audio/')||mime.startsWith('video/')||['application/octet-stream','binary/octet-stream','application/ogg'].includes(mime);}

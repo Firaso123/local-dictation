@@ -1,6 +1,6 @@
 # Local Dictation
 
-**v0.1.3 beta** · Open source · Local AI · Offline-capable · No-code · Privacy-first
+**v0.1.4 beta** · Open source · Local AI · Offline-capable · No-code · Privacy-first
 
 ## About the project
 
@@ -31,7 +31,7 @@ One browser application, four English-only Whisper models, local inference with 
 2. Install Python 3.9 or later if not already installed (https://www.python.org/downloads/). No `pip install` is necessary.
 3. Double-click `START-WINDOWS.bat`. Leave its console window open. The launcher opens **http://localhost:8766/**. This preserves the origin used by the approved test build. Earlier published versions used 8765, so browser data from that port is separate.
 4. Open in Chrome or Edge, select Tiny.en, CPU and Application folder, then click **Download & load**. Keep the internet connected until loading completes. The local launcher may take time to finish a large download before the next progress update.
-5. Choose the microphone (permission may be needed for device names), test its input level, stop the test, then start dictating. Export any important transcript before resetting.
+5. Choose an input source in the dictation workspace. For microphone, permission may be needed for device names; test the input level, stop the test, then start dictating. Export any important transcript before resetting.
 
 macOS/Linux: `python3 launch.py`. To change the port: `python launch.py --port 8766`. The launcher binds to IPv4 loopback only. Do not double-click `index.html` directly; microphone, service workers and storage need localhost or trusted HTTPS.
 
@@ -52,9 +52,25 @@ macOS/Linux: `python3 launch.py`. To change the port: `python launch.py --port 8
 - Optional Basic cleanup removes common fillers and immediately repeated alphabetic words. It is not contextual self-correction and may remove intentional repetitions; it is OFF by default. `View original` is available when cleanup is enabled or a previous cleanup changed the transcript. It shows model output before cleanup; replacing the editor requires confirmation and overwrites manual edits.
 - Imported audio/video files are decoded in memory using the browser’s native audio-track decoder; the visual track is ignored. WAV, AAC-in-MP4, and Opus-in-WebM were verified using real Chromium decoding of synthetic tone fixtures. Other formats/codecs vary by browser. Unsupported, damaged, video-only or empty files report errors. No FFmpeg is required to run the application. Large media can use substantial RAM. Pause flushes buffered speech; Stop drains queued audio. The editor remains editable, and Copy / Export TXT / Clear continue to work.
 
+## Online and shared audio (v0.1.4)
+
+The compact Input source dropdown offers five modes. All use the existing local Whisper inference engine; no new model or Python package is required.
+
+| Source | How to use |
+|---|---|
+| Microphone | Choose the microphone, then Record. |
+| Browser tab | Open the video or audio in another tab (YouTube, Google Drive, OneDrive, online lecture or podcast). Select Browser tab in Local Dictation, click Share tab audio, select that tab in the browser picker, enable audio sharing and play the media. |
+| System / window audio | Select this mode, click Share system audio, choose a screen/window and enable audio sharing if offered. Other system sounds may be included. |
+| Audio / video file | Select a local file and click Transcribe file. |
+| Direct media URL | Paste an authorized direct HTTPS media-file URL and click Transcribe URL. The server must allow browser CORS access. The download is limited to 128 MiB and 120 seconds; decoded media may use additional RAM. |
+
+Use a current desktop Chromium-based browser such as Chrome or Edge for shared audio. The browser's screen-sharing picker must be invoked by the user; availability of tab, window and system audio depends on the browser and OS. The app requests a display stream because the standard API requires video, but processes only its audio track, never renders, saves or transmits shared video frames. If sharing provides no audio track, all acquired tracks are released and an explanatory error is displayed. The source selector is locked while capturing. Pause flushes buffered speech and pauses transcription, but leaves browser sharing active; Stop or the browser's Stop sharing control releases the audio and video tracks and drains queued audio. Live capture proceeds at playback speed, and the transcription can lag on slower hardware. Only capture media you are authorized to transcribe.
+
+Direct media URLs are fetched in the browser without cookies or a referrer, not via a server-side proxy; the app does not intentionally persist the URL or fetched media, and requests bypass app runtime caching. Signed links may work if HTTPS and CORS are allowed. A normal YouTube player URL or Google Drive/OneDrive share page is not necessarily a direct media file and will usually fail; use Browser tab or download a permitted file and use the local file mode. Direct authenticated Google Drive and OneDrive API integration and a YouTube-specific downloader are not included. Do not circumvent access controls or protected media restrictions. Online playback and URL import require access to the original media; transcription inference remains local.
+
 ## Benchmark and Advanced Diagnostics
 
-Benchmark is collapsed by default; only successfully installed models in the selected storage mode appear. One installed model is enough. Normal transcription automatically records the latest performance per model; controlled benchmarking uses the same audio clip (up to the selected maximum chunk, potentially shorter if only a short clip was recorded) for each selected/installed model after a warm-up. Select a file or capture at least one second of non-silent audio first. Latest results persist per model, storage mode and backend. Old controlled results may be based on different audio or settings; rerun all installed models on the same clip for a fair comparison. Synthetic test values are not included in the delivered app.
+Benchmark is collapsed by default; only successfully installed models in the selected storage mode appear. One installed model is enough. Normal transcription automatically records the latest performance per model; controlled benchmarking uses the same audio clip (up to the selected maximum chunk, potentially shorter if only a short clip was recorded) for each selected/installed model after a warm-up. Select a file, transcribe a direct media URL, or capture at least one second of non-silent microphone/tab/system audio first. The most recent usable capture/import supplies the sample when a local file is not selected. Latest results persist per model, storage mode and backend. Old controlled results may be based on different audio or settings; rerun all installed models on the same clip for a fair comparison. Synthetic test values are not included in the delivered app.
 
 Score = clamp(round(100 × audio duration / inference time), 1, 100). Uncapped real-time factor = audio duration / inference duration. 100% is real-time or faster; 50% is half real-time throughput. Queue delay, decoding and capture are not part of this score.
 
@@ -92,18 +108,18 @@ The repository is ready for static HTTPS hosting. The repository owner can enabl
 1. In each storage mode, download and load a model while online. Record a short sample.
 2. Close the page, keep the same launcher port and browser profile, disconnect the internet, reopen, load the installed model and record again.
 3. For folder mode, keep the complete `models/` and `runtime/` directories next to the application. Browser cache mode requires the shared runtime and model cache to remain available. On a new browser profile, folder-mode model files should remain available, but this real-runtime workflow has not yet been validated.
-4. If the shell is stale, reopen normally after the service worker updates. Do not clear site data unless you intend to delete browser-cached models and drafts.
+4. For this upgrade, close the previous launcher, start the new one at the same port, press Ctrl+F5 if the footer still shows v0.1.3, then reload normally after the service worker updates. Check the footer for v0.1.4 beta. Do not clear site data unless you intend to delete browser-cached models and drafts.
 
 ## Testing and privacy
 
-See `TESTING.md` for exact test results, limitations and the local acceptance checklist. Real-model end-to-end testing is outstanding because outbound model/CDN downloads and Chromium navigation were blocked in the test environment. The project owner reported successful local testing of the r4 candidate on 11 December 2026; this is a beta release, not a fully validated production release.
+See `TESTING.md` for exact test results, limitations and the local acceptance checklist. Real-model end-to-end testing is outstanding because outbound model/CDN downloads and Chromium navigation were blocked in the test environment. The project owner reported successful local testing of the r4 candidate underlying v0.1.3 on 11 December 2026. The new v0.1.4 source modes have passed simulated browser workflows and a native synthetic audio-graph test, but require user testing with the real sharing picker and Whisper. The project owner approved this build for publication; real sharing and inference tests remain outstanding.
 
 Speech audio is processed in the browser. The folder launcher serves and downloads model/runtime assets, not speech. Model downloads contact Hugging Face and runtime downloads contact jsDelivr. No speech data is intentionally sent to these servers. Local drafts are not encrypted. Model revisions are fetched from upstream main, as in the original app. No speech files are written to the project folder automatically.
 
 Application source: MIT (LICENSE). Runtime and models retain upstream licenses. See https://huggingface.co/docs/transformers.js/v3.8.1/index and model links in the UI.
 
 ### Workspace layout
-Compact microphone and recording controls share the top area. Four full-width speech controls sit directly above the editor; Help expands explanations. Use the resize handle or − / + to adjust editor height; your preference is saved locally. Hardware & model notes are collapsed by default and update with the selected model, separating OpenAI reference specifications from this app’s planning estimates. WebGPU remains disabled pending real-model correctness validation for q8 decoding.
+The compact input-source and source-specific controls share the top area. Four full-width speech controls sit directly above the editor; Help expands explanations. Use the resize handle or − / + to adjust editor height; your preference is saved locally. Hardware & model notes are collapsed by default and update with the selected model, separating OpenAI reference specifications from this app’s planning estimates. WebGPU remains disabled pending real-model correctness validation for q8 decoding.
 
 ## Future development
 

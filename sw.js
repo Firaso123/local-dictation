@@ -1,5 +1,5 @@
 // Bump SHELL for every app release. Keep model caches and shared runtime intact.
-const SHELL='dictation-shell-v0.1.3',RUNTIME='dictation-runtime-v1';
+const SHELL='dictation-shell-v0.1.4',RUNTIME='dictation-runtime-v1';
 const paths=['./','./index.html','./app.js','./core.js','./worker.js','./capture.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 const shellUrls=new Set(paths.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil((async()=>{
@@ -18,7 +18,7 @@ self.addEventListener('message',e=>{
 });
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url);
- if(r.method!=='GET'||r.headers.has('range'))return;
+ if(r.method!=='GET'||r.headers.has('range')||r.cache==='no-store')return;
  if(u.origin===self.location.origin&&(shellUrls.has(u.href)||(r.mode==='navigate'&&u.href.startsWith(self.registration.scope)))){
   e.respondWith((async()=>{
    const c=await caches.open(SHELL);

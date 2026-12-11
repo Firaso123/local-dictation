@@ -37,7 +37,7 @@ def download(url, dest):
     dest.parent.mkdir(parents=True,exist_ok=True)
     tmp = None
     try:
-        with urlopen(Request(url,headers={'User-Agent':'LocalDictation/0.1.3','Accept-Encoding':'identity'}),timeout=120) as src:
+        with urlopen(Request(url,headers={'User-Agent':'LocalDictation/0.1.4','Accept-Encoding':'identity'}),timeout=120) as src:
             if urlsplit(src.geturl()).scheme != 'https': raise OSError('Unsafe download redirect')
             size = int(src.headers.get('Content-Length') or 0)
             if size > 1_500_000_000: raise OSError('File exceeds download limit')

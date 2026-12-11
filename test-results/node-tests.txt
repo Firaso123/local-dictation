@@ -2,51 +2,75 @@ TAP version 13
 # Subtest: silence and RMS
 ok 1 - silence and RMS
   ---
-  duration_ms: 1.069404
+  duration_ms: 1.288484
   type: 'test'
   ...
 # Subtest: VAD flushes at silence after speech, not before
 ok 2 - VAD flushes at silence after speech, not before
   ---
-  duration_ms: 0.164465
+  duration_ms: 0.248873
   type: 'test'
   ...
 # Subtest: fixed chunks ignore pause; max applies in both modes
 ok 3 - fixed chunks ignore pause; max applies in both modes
   ---
-  duration_ms: 0.238406
+  duration_ms: 0.226019
   type: 'test'
   ...
 # Subtest: conservative cleanup
 ok 4 - conservative cleanup
   ---
-  duration_ms: 0.854984
+  duration_ms: 0.994333
   type: 'test'
   ...
 # Subtest: numeric setting bounds and defaults
 ok 5 - numeric setting bounds and defaults
   ---
-  duration_ms: 0.348866
+  duration_ms: 0.342197
+  type: 'test'
+  ...
+# Subtest: display capture hints preserve audio and require browser picker
+ok 6 - display capture hints preserve audio and require browser picker
+  ---
+  duration_ms: 0.267614
+  type: 'test'
+  ...
+# Subtest: direct media URLs validate HTTPS and MIME types
+ok 7 - direct media URLs validate HTTPS and MIME types
+  ---
+  duration_ms: 0.656574
   type: 'test'
   ...
 # Subtest: new shell includes new core and preserves model/runtime caches
-ok 6 - new shell includes new core and preserves model/runtime caches
+ok 8 - new shell includes new core and preserves model/runtime caches
   ---
-  duration_ms: 76.122165
+  duration_ms: 32.346396
   type: 'test'
   ...
 # Subtest: cached app shell and CDN runtime respond offline; API fetch bypasses SW
-ok 7 - cached app shell and CDN runtime respond offline; API fetch bypasses SW
+ok 9 - cached app shell and CDN runtime respond offline; API fetch bypasses SW
   ---
-  duration_ms: 1.930576
+  duration_ms: 2.964581
   type: 'test'
   ...
-1..7
-# tests 7
+# Subtest: no-store direct media downloads never enter runtime cache
+ok 10 - no-store direct media downloads never enter runtime cache
+  ---
+  duration_ms: 2.022139
+  type: 'test'
+  ...
+# Subtest: audio worklet mixes stereo to mono, retains mono and ignores absent input
+ok 11 - audio worklet mixes stereo to mono, retains mono and ignores absent input
+  ---
+  duration_ms: 1.70596
+  type: 'test'
+  ...
+1..11
+# tests 11
 # suites 0
-# pass 7
+# pass 11
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 248.664077
+# duration_ms 110.327616

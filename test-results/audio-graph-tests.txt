@@ -1,0 +1,1 @@
+PASS native audio graph, synthetic stereo MediaStream, capture and cleanup: {'samples': 28672, 'rms': 0.04475026270789463, 'implementation': 'ScriptProcessor', 'stopped': True}
